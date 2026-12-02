@@ -25,7 +25,7 @@ export default function Registro() {
   }
 
   return (
-    <div className="min-h-screen bg-blue-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-blue-50 flex items-start sm:items-center justify-center p-4 overflow-y-auto">
       <div className="bg-white rounded-2xl shadow-lg p-8 w-full max-w-md">
         <div className="text-center mb-6">
           <span className="text-5xl">🚌</span>
@@ -39,7 +39,7 @@ export default function Registro() {
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
               <input type="text" required value={form.nombre}
@@ -83,6 +83,13 @@ export default function Registro() {
             />
             Soy estudiante
           </label>
+          <p className="text-xs text-gray-500">
+            Al crear una cuenta aceptas el{' '}
+            <Link to="/privacidad" className="text-blue-700 underline font-medium">
+              Aviso de Privacidad y Términos de Uso
+            </Link>{' '}
+            (LFPDPPP 2025).
+          </p>
           <button type="submit" disabled={loading}
             className="w-full bg-blue-700 text-white py-2 rounded-lg font-semibold hover:bg-blue-800 disabled:opacity-50 transition">
             {loading ? 'Registrando...' : 'Crear cuenta'}
